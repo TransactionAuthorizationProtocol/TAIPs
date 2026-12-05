@@ -46,6 +46,7 @@ The purpose of TAIPs is to provide the community with a means to propose enhance
 | 18   | [Asset Exchange](./TAIPs/taip-18.md)                                   |
 | 19   | [ISO 20022 Message Mapping](./TAIPs/taip-19.md)                        |
 | 20   | [On-Chain Transfer Correlation via Memo Hash](./TAIPs/taip-20.md)      |
+| 21   | [Post-Quantum Security for TAP Messaging](./TAIPs/taip-21.md)          |
 
 ## Implementation Resources
 
