@@ -17,6 +17,10 @@ This changelog focuses on:
 ## [2026-12-05]
 
 ### Added
+- **TAIP-22 Verifiable History DIDs (`did:webvh`) for TAP**: New Draft TAIP adopting [did:webvh v1.0](https://identity.foundation/didwebvh/v1.0/) for TAP agents and parties
+  - Defines the TAP DID Document profile inside `did:webvh` log entries (`DIDCommMessaging` endpoints, operational keys separated from `updateKeys`, and `/whois` linked VPs)
+  - Specifies normative `did:webvh:1.0` verification (`eddsa-jcs-2022`, SHA-256 SCID/entryHash chaining, pre-rotation `nextKeyHashes`, threshold witnesses `did-witness.json`, watchers, portability, and deactivation)
+  - Adds historical resolution guidance (`versionTime`/`versionId`) for compliance auditing, parallel `did:web` migration (`did.json` + mutual `alsoKnownAs`), and resolver SSRF/truncation hardening
 - **TAIP-21 Post-Quantum Security for TAP Messaging**: New draft standard defining post-quantum cryptographic profiles for TAIP-2 DIDComm v2 messaging
   - Standardizes RFC 9964 `kty: "AKP"` JWK representation and `JsonWebKey2020` DID Document verification methods for ML-KEM and ML-DSA keys
   - Defines FIPS 203 ML-KEM key encapsulation (`ML-KEM-768+A256KW` and `ML-KEM-1024+A256KW`) with Concat KDF (SHA-256), RFC 3394 `A256KW`, and `A256CBC-HS512` in General JWE JSON Serialization
