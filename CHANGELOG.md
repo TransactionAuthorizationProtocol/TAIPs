@@ -14,6 +14,15 @@ This changelog focuses on:
 - Protocol structural changes
 - Breaking changes
 
+## [2026-12-05]
+
+### Added
+- **TAIP-21 Post-Quantum Security for TAP Messaging**: New draft standard defining post-quantum cryptographic profiles for TAIP-2 DIDComm v2 messaging
+  - Standardizes RFC 9964 `kty: "AKP"` JWK representation and `JsonWebKey2020` DID Document verification methods for ML-KEM and ML-DSA keys
+  - Defines FIPS 203 ML-KEM key encapsulation (`ML-KEM-768+A256KW` and `ML-KEM-1024+A256KW`) with Concat KDF (SHA-256), RFC 3394 `A256KW`, and `A256CBC-HS512` in General JWE JSON Serialization
+  - Defines FIPS 204 `ML-DSA-87` (pure mode) JWS signing for full NSA CNSA 2.0 compliance
+  - Specifies sign-then-encrypt `authcrypt` across Transitional Confidentiality and Full Post-Quantum profiles, plus mixed classical/post-quantum multi-recipient envelopes
+
 ## [2026-10-05]
 
 ### Added
