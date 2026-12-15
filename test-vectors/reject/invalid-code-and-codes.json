@@ -1,6 +1,6 @@
 {
-  "description": "Reject message whose code is not the first entry of codes",
-  "purpose": "Validate that code must equal the first entry of codes",
+  "description": "Reject message with both code and codes",
+  "purpose": "Validate that a sender does not send code next to codes",
   "shouldPass": false,
   "version": "1.0.0",
   "taips": [
@@ -21,7 +21,7 @@
       "@context": "https://tap.rsvp/schema/1.0",
       "@type": "https://tap.rsvp/schema/1.0#Reject",
       "reason": "Beneficiary name mismatch; Asset not supported",
-      "code": "AM03",
+      "code": "BE01",
       "codes": [
         "BE01",
         "AM03"
@@ -33,7 +33,7 @@
     "errors": [
       {
         "field": "body.code",
-        "message": "Must equal the first entry of codes"
+        "message": "Must not be sent; use codes"
       }
     ]
   }

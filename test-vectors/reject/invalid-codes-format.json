@@ -21,7 +21,6 @@
       "@context": "https://tap.rsvp/schema/1.0",
       "@type": "https://tap.rsvp/schema/1.0#Reject",
       "reason": "Beneficiary name mismatch; Asset not supported",
-      "code": "BE01",
       "codes": [
         "BE01",
         "asset-not-supported"

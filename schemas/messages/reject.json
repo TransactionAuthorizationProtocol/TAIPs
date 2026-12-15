@@ -30,7 +30,8 @@
         "code": {
           "type": "string",
           "pattern": "^[A-Z0-9]{4}$",
-          "description": "Optional machine-readable reason: an ISO 20022 ExternalStatusReason1Code value (TAIP-4). Receivers ignore a code they do not recognise."
+          "deprecated": true,
+          "description": "Sent by agents on an earlier TAIP-4: one ISO 20022 ExternalStatusReason1Code value. Senders MUST NOT send it; a receiver treats it as codes with that one entry."
         },
         "codes": {
           "type": "array",
@@ -40,11 +41,11 @@
           },
           "minItems": 1,
           "uniqueItems": true,
-          "description": "Optional list of every machine-readable reason, most important first (TAIP-4). When present, code is required and is its first entry; schema validation cannot check the second part, so a validator must. Receivers skip a code they do not recognise."
+          "description": "Optional list of every machine-readable reason, most important first: ISO 20022 ExternalStatusReason1Code values (TAIP-4). Receivers skip a code they do not recognise."
         }
       },
-      "dependentRequired": {
-        "codes": ["code"]
+      "not": {
+        "required": ["code", "codes"]
       },
       "additionalProperties": false
     }
