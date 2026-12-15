@@ -753,6 +753,7 @@ Rejects a proposed transfer.
 | @type | string | Yes | Review ([TAIP-4]) | JSON-LD type "https://tap.rsvp/schema/1.0#Reject" |
 | reason | string | Yes | Review ([TAIP-4]) | Reason for rejection |
 | code | string | No | Review ([TAIP-4]) | Machine-readable reason: an ISO 20022 `ExternalStatusReason1Code` from the TAIP-4 code table (e.g. `AC03`, settlement address not held by the rejecting agent; `BE01`, party details do not match the rejecting agent's customer) |
+| codes | array | No | Review ([TAIP-4]) | Every machine-readable reason, most important first, when the agent rejects for more than one; `code` is then its first entry |
 
 > **Note:** The message refers to the original Transfer message via the DIDComm `thid` (thread ID) in the message envelope.
 

@@ -172,7 +172,7 @@ When mapping ISO 20022 account identifiers to TAP:
 | AcceptedTechnicalValidation | ACTC | Authorize | Technical checks passed |
 | AcceptedSettlementInProgress | ACSP | Settle | Settlement initiated |
 | AcceptedSettlementCompleted | ACSC | Settle | Include `settlementId` |
-| Rejected | RJCT | Reject | `StsRsnInf/Rsn/Cd` → Reject `code` |
+| Rejected | RJCT | Reject | each `StsRsnInf/Rsn/Cd` → Reject `codes`, in order; the first → `code` |
 | Cancelled | CANC | Cancel | Cancelled by party |
 | Pending | PDNG | AuthorizationRequired | Awaiting action |
 
@@ -184,7 +184,7 @@ When mapping ISO 20022 account identifiers to TAP:
 | Authorize + settlementAddress | ACSP | Ready for settlement |
 | Settle | ACSC | With `settlementId` |
 | Settle (pending) | ACSP | Without `settlementId` |
-| Reject | RJCT | Reject `code` → `StsRsnInf/Rsn/Cd` |
+| Reject | RJCT | each Reject `codes` entry (or `code` alone) → one `StsRsnInf/Rsn/Cd` |
 | Cancel | CANC | - |
 
 ### Detailed Field Mappings
@@ -500,6 +500,7 @@ When generating ISO 20022 messages from TAP flows:
 | `thid` | `OrgnlGrpInfAndSts/OrgnlMsgId` | Original message reference |
 | *(Reject)* | `TxInfAndSts/TxSts` | RJCT |
 | `code` | `TxInfAndSts/StsRsnInf/Rsn/Cd` | ISO 20022 `ExternalStatusReason1Code`, passed through unchanged |
+| `codes` | `TxInfAndSts/StsRsnInf/Rsn/Cd` | One repeated `StsRsnInf` per entry, in order; when `codes` is present it replaces `code` |
 | `reason` | `TxInfAndSts/StsRsnInf/AddtlInf` | Human-readable text |
 
 ### Service Provider DID Resolution

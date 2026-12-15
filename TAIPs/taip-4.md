@@ -5,7 +5,7 @@ author: Pelle Braendgaard <pelle@notabene.id>, Andrés Junge <andres@notabene.id
 status: Last Call
 type: Standard
 created: 2024-01-12
-updated: 2026-10-05
+updated: 2026-12-15
 description: A protocol framework enabling off-chain authorization of blockchain transactions through DID-based agents before settlement. Separates transaction ordering, authorization, and settlement into distinct phases to address compliance, risk management, and operational challenges without changing permissionless blockchain characteristics.
 discussions-to: https://github.com/TransactionAuthorizationProtocol/TAIPs/pull/6
 requires: 2, 5
@@ -222,6 +222,7 @@ Any agent can always reject a transaction. This does not mean another agent will
 - `@type` - REQUIRED the JSON-LD type `https://tap.rsvp/schema/1.0#Reject`
 - `reason` - OPTIONAL Human readable message describing why the transaction was rejected
 - `code` - OPTIONAL Machine-readable reason for the rejection: an [ISO 20022] `ExternalStatusReason1Code` value from the list below
+- `codes` - OPTIONAL Every machine-readable reason for the rejection, most important first: a list of codes from the list below
 
 `reason` is for people; a receiving agent SHOULD NOT parse it. `code` is what a receiving agent acts on.
 The codes come from the ISO 20022 status reason list, the same list [TAIP-19] maps a `Reject` onto (`pacs.002` status `RJCT`), so a gateway can pass a code between TAP and ISO 20022 without translating it.
@@ -230,10 +231,22 @@ The codes come from the ISO 20022 status reason list, the same list [TAIP-19] ma
 |------|----------------|----------------|
 | `AC03` | InvalidCreditorAccountNumber | The rejecting agent does not hold the transaction's settlement address. |
 | `BE01` | InconsistentWithEndCustomer | The party details in the transaction do not match the rejecting agent's records for its customer, such as a beneficiary name that does not match the account holder. |
+| `AC02` | InvalidDebtorAccountNumber | The originating side does not hold the source address the transaction names. |
+| `AC04` | ClosedAccountNumber | The address is no longer in use. |
+| `AGNT` | IncorrectAgent | The rejecting agent is not a participant in this transaction. |
+| `AM03` | NotAllowedCurrency | The rejecting agent does not accept the asset. |
+| `CUST` | RequestedByCustomer | The originator's customer asked to stop the transaction. |
+| `MS03` | NotSpecifiedReasonAgentGenerated | The rejecting agent gives no reason. |
+| `NOAS` | NoAnswerFromCustomer | The counterparty did not answer in time. |
+| `RR04` | RegulatoryReason | A regulatory or compliance reason the rejecting agent does not describe further. |
 
 A sending agent MUST only use a code from this table, and SHOULD also send `reason`.
 A receiving agent MUST treat a code it does not recognise as if no code were present: it still processes the `Reject`, and does not reject the message for carrying an unknown code.
 Codes are added to this table by amending this TAIP.
+
+An agent can reject for more than one reason. It then sends every code in `codes`, most important first, with no code twice.
+When it sends `codes`, it MUST also send `code` set to the first entry of `codes`, so a receiving agent that only reads `code` still gets the main reason.
+A receiving agent that reads `codes` uses it instead of `code`, and skips each entry it does not recognise.
 
 ```json
 {
@@ -241,6 +254,18 @@ Codes are added to this table by amending this TAIP.
   "@type": "https://tap.rsvp/schema/1.0#Reject",
   "reason": "Blockchain address is not ours",
   "code": "AC03"
+}
+```
+
+A `Reject` for two reasons:
+
+```json
+{
+  "@context": "https://tap.rsvp/schema/1.0",
+  "@type": "https://tap.rsvp/schema/1.0#Reject",
+  "reason": "Beneficiary name mismatch; Asset not supported",
+  "code": "BE01",
+  "codes": ["BE01", "AM03"]
 }
 ```
 
