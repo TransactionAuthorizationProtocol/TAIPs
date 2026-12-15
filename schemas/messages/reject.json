@@ -40,8 +40,11 @@
           },
           "minItems": 1,
           "uniqueItems": true,
-          "description": "Optional list of every machine-readable reason, most important first (TAIP-4). When present, code is its first entry. Receivers skip a code they do not recognise."
+          "description": "Optional list of every machine-readable reason, most important first (TAIP-4). When present, code is required and is its first entry; schema validation cannot check the second part, so a validator must. Receivers skip a code they do not recognise."
         }
+      },
+      "dependentRequired": {
+        "codes": ["code"]
       },
       "additionalProperties": false
     }
