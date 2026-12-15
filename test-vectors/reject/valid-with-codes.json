@@ -1,6 +1,6 @@
 {
   "description": "Valid Reject message with several ISO 20022 reason codes",
-  "purpose": "Validate that a Reject carrying codes, with code set to its first entry, is accepted",
+  "purpose": "Validate that a Reject carrying codes is accepted",
   "shouldPass": true,
   "version": "1.0.0",
   "taips": [
@@ -21,7 +21,6 @@
       "@context": "https://tap.rsvp/schema/1.0",
       "@type": "https://tap.rsvp/schema/1.0#Reject",
       "reason": "Beneficiary name mismatch; Asset not supported",
-      "code": "BE01",
       "codes": [
         "BE01",
         "AM03"
