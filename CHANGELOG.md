@@ -14,6 +14,16 @@ This changelog focuses on:
 - Protocol structural changes
 - Breaking changes
 
+## [2026-12-15]
+
+### Changed (Breaking)
+- **TAIP-4 Reject `codes` replaces `code`**: a list of every reason code, most important first, so a `Reject` for several reasons can name them all
+  - Senders no longer send `code`; a receiver treats a `Reject` with only `code`, from an agent that has not upgraded, as `codes` with that one entry
+  - TAIP-19 maps each entry to one repeated `StsRsnInf`
+
+### Added
+- **TAIP-4 Reject codes** `AB06`, `AC02`, `AC04`, `AGNT`, `AM03`, `CUST`, `MS03` and `RR04`, all from the ISO 20022 `ExternalStatusReason1Code` list
+
 ## [2026-12-05]
 
 ### Added

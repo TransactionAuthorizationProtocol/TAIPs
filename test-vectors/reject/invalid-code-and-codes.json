@@ -1,0 +1,40 @@
+{
+  "description": "Reject message with both code and codes",
+  "purpose": "Validate that a sender does not send code next to codes",
+  "shouldPass": false,
+  "version": "1.0.0",
+  "taips": [
+    "taip-2",
+    "taip-4"
+  ],
+  "message": {
+    "from": "did:web:beneficiary.vasp",
+    "type": "https://tap.rsvp/schema/1.0#Reject",
+    "id": "1122334455",
+    "thid": "1234567890",
+    "to": [
+      "did:web:originator.vasp"
+    ],
+    "created_time": 1516269022,
+    "expires_time": 1516385931,
+    "body": {
+      "@context": "https://tap.rsvp/schema/1.0",
+      "@type": "https://tap.rsvp/schema/1.0#Reject",
+      "reason": "Beneficiary name mismatch; Asset not supported",
+      "code": "BE01",
+      "codes": [
+        "BE01",
+        "AM03"
+      ]
+    }
+  },
+  "expectedResult": {
+    "valid": false,
+    "errors": [
+      {
+        "field": "body.code",
+        "message": "Must not be sent; use codes"
+      }
+    ]
+  }
+}

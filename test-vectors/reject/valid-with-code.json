@@ -1,6 +1,6 @@
 {
-  "description": "Valid Reject message with an ISO 20022 reason code",
-  "purpose": "Validate that a Reject carrying a machine-readable code next to its reason is accepted",
+  "description": "Valid Reject message from an agent on the earlier TAIP-4, with a single code",
+  "purpose": "Validate that a receiver still accepts a Reject carrying one code in code, and reads it as codes with that one entry",
   "shouldPass": true,
   "version": "1.0.0",
   "taips": [
