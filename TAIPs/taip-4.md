@@ -236,7 +236,7 @@ The codes come from the ISO 20022 status reason list, the same list [TAIP-19] ma
 | `AM03` | NotAllowedCurrency | The rejecting agent does not accept the asset. |
 | `CUST` | RequestedByCustomer | The originator's customer asked to stop the transaction. |
 | `MS03` | NotSpecifiedReasonAgentGenerated | The rejecting agent gives no reason. |
-| `NOAS` | NoAnswerFromCustomer | The counterparty did not answer in time. |
+| `AB06` | TimeoutInstructedAgent | Another agent did not answer the rejecting agent in time. |
 | `RR04` | RegulatoryReason | A regulatory or compliance reason the rejecting agent does not describe further. |
 
 A sending agent MUST only use codes from this table, and SHOULD also send `reason`.
