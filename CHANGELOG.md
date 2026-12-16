@@ -22,7 +22,7 @@ This changelog focuses on:
   - TAIP-19 maps each entry to one repeated `StsRsnInf`
 
 ### Added
-- **TAIP-4 Reject codes** `AC02`, `AC04`, `AGNT`, `AM03`, `CUST`, `MS03`, `NOAS` and `RR04`, all from the ISO 20022 `ExternalStatusReason1Code` list
+- **TAIP-4 Reject codes** `AB06`, `AC02`, `AC04`, `AGNT`, `AM03`, `CUST`, `MS03` and `RR04`, all from the ISO 20022 `ExternalStatusReason1Code` list
 
 ## [2026-12-05]
 
